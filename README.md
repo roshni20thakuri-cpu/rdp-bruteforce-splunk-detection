@@ -63,7 +63,7 @@ index=main host=homelabvm sourcetype="WinEventLog:Security" EventCode=4625
 ```
 24 failed-logon events confirm the pipeline and the attack volume.
 
-![Baseline 4625 events](screenshots/01-baseline-4625.png)
+![Baseline 4625 events](Screenshots/01-baseline-4625.png)
 
 ### 2 · Isolate the RDP / network brute-force attempts
 ```spl
