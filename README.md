@@ -72,7 +72,7 @@ index=main host=homelabvm sourcetype="WinEventLog:Security" EventCode=4625 (Logo
 ```
 Every attempt is **Logon Type 3** from **192.168.100.134** against **`cyber`**, reason *"Unknown user name or bad password"* — with a ~2-second cadence that fingerprints an automated tool.
 
-![RDP attempts isolated](screenshots/02-rdp-attempts-table.png)
+![RDP attempts isolated](Screenshots/02-rdp-attempts-table.png)
 
 ### 3 · Attacker fingerprint — failures by account + source
 ```spl
@@ -83,7 +83,7 @@ index=main host=homelabvm sourcetype="WinEventLog:Security" EventCode=4625
 ```
 One-line verdict: **24 failed attempts against `cyber` from a single source**, bounded by first/last-seen.
 
-![Attacker fingerprint](screenshots/03-attacker-fingerprint.png)
+![Attacker fingerprint](Screenshots/03-attacker-fingerprint.png)
 
 ### 4 · Burst detection (alert logic)
 ```spl
@@ -101,17 +101,17 @@ A failed campaign is routine; a **success that follows a burst of failures is an
 
 **Hydra cracked it on the 5th guess:**
 
-![Hydra success](screenshots/04-hydra-success.png)
+![Hydra success](Screenshots/04-hydra-success.png)
 
 **Interactive RDP session established from the attacker:**
 
-![RDP session](screenshots/05-rdp-session.png)
+![RDP session](Screenshots/05-rdp-session.png)
 
 **The breach in Splunk — Event ID 4624 from the attacker IP:**
 ```spl
 index=main host=homelabvm sourcetype="WinEventLog:Security" EventCode=4624 Source_Network_Address=192.168.100.134
 ```
-![4624 breach](screenshots/06-4624-breach.png)
+![4624 breach](Screenshots/06-4624-breach.png)
 
 **Compromise correlation (the highest-value detection)** — a source with many failures *and* a success:
 ```spl
@@ -188,7 +188,7 @@ index=main host=homelabvm sourcetype="WinEventLog:Security" (EventCode=4625 OR E
 
 ```
 report/        Full written report (PDF + editable Word)
-screenshots/   Live Splunk evidence (Event ID 4625)
+Screenshots/   Live Splunk evidence (Event ID 4625)
 detection/     SPL searches, savedsearches.conf alert, Sigma rule
 attack/        Nmap + Hydra commands, wordlist
 ```
